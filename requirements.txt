@@ -1,0 +1,20 @@
+# Control Plane (API)
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+
+# Execution Plane (Workers & Queues)
+celery
+redis
+
+# Scraping Engines
+httpx
+playwright
+beautifulsoup4
+selectolax
+
+# Database Drivers
+sqlalchemy
+psycopg2-binary
+motor

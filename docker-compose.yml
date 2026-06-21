@@ -1,0 +1,51 @@
+
+services:
+  # Message Broker & Distributed Rate Limiter
+  redis:
+    image: redis:alpine
+    container_name: local_scraper_redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - scraper_network
+
+  # Relational Database (Metadata & Coordination Ledger)
+  postgres:
+    image: postgres:15-alpine
+    container_name: local_scraper_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: supersecretpassword
+      POSTGRES_DB: scraper_db
+    ports:
+      - "5435:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - scraper_network
+
+  # Document Store (Raw Scraping Payloads)
+  mongodb:
+    image: mongo:latest
+    container_name: local_scraper_mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongo_admin
+      MONGO_INITDB_ROOT_PASSWORD: mongosecretpassword
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - scraper_network
+
+volumes:
+  redis_data:
+  postgres_data:
+  mongo_data:
+
+networks:
+  scraper_network:
+    name: scraper_network
+    driver: bridge
